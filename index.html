@@ -1,0 +1,1535 @@
+
+# Let me create the exam HTML file in parts to avoid truncation
+# First, let me create the complete exam with all 80 questions
+
+exam_part1 = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان التربية من أجل التنمية المستدامة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(138,43,226,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(75,0,130,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(147,51,234,0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .floating-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(168,85,247,0.4);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(88,28,135,0.25);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(168,85,247,0.3);
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(88,28,135,0.3);
+        }
+        .header h1 {
+            color: #e9d5ff;
+            font-size: 2.2em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(168,85,247,0.5);
+        }
+        .header .subtitle {
+            color: #c4b5fd;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .student-info input {
+            padding: 12px 20px;
+            border: 2px solid rgba(168,85,247,0.3);
+            border-radius: 15px;
+            background: rgba(15,10,30,0.6);
+            color: #e9d5ff;
+            font-size: 1em;
+            font-family: 'Tajawal', sans-serif;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .student-info input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168,85,247,0.3);
+        }
+        .student-info input::placeholder {
+            color: rgba(233,213,255,0.4);
+        }
+        .section-title {
+            text-align: center;
+            padding: 25px;
+            background: rgba(88,28,135,0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(168,85,247,0.25);
+            margin: 30px 0 20px;
+            color: #e9d5ff;
+            font-size: 1.5em;
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(88,28,135,0.2);
+        }
+        .question-box {
+            background: rgba(20,10,40,0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(168,85,247,0.2);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .question-box::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(to bottom, #a855f7, #7c3aed);
+            border-radius: 0 20px 20px 0;
+        }
+        .question-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(168,85,247,0.2);
+            border-color: rgba(168,85,247,0.4);
+        }
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(124,58,237,0.4);
+        }
+        .question-text {
+            color: #e9d5ff;
+            font-size: 1.15em;
+            font-weight: 500;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding-right: 10px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(88,28,135,0.15);
+            border: 2px solid rgba(168,85,247,0.15);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ddd6fe;
+            font-size: 1.05em;
+        }
+        .option:hover {
+            background: rgba(88,28,135,0.3);
+            border-color: rgba(168,85,247,0.4);
+            transform: translateX(-5px);
+        }
+        .option input[type="radio"] {
+            appearance: none;
+            width: 22px; height: 22px;
+            border: 2px solid #a855f7;
+            border-radius: 50%;
+            margin-left: 15px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .option input[type="radio"]:checked {
+            background: #a855f7;
+            box-shadow: 0 0 15px rgba(168,85,247,0.5);
+        }
+        .option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px; height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        .tf-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .tf-option {
+            display: flex;
+            align-items: center;
+            padding: 15px 35px;
+            background: rgba(88,28,135,0.15);
+            border: 2px solid rgba(168,85,247,0.15);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ddd6fe;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        .tf-option:hover {
+            background: rgba(88,28,135,0.3);
+            border-color: rgba(168,85,247,0.4);
+            transform: scale(1.05);
+        }
+        .tf-option input[type="radio"] {
+            appearance: none;
+            width: 22px; height: 22px;
+            border: 2px solid #a855f7;
+            border-radius: 50%;
+            margin-left: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .tf-option input[type="radio"]:checked {
+            background: #a855f7;
+            box-shadow: 0 0 15px rgba(168,85,247,0.5);
+        }
+        .tf-option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px; height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(124,58,237,0.4);
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(124,58,237,0.6);
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .result-card {
+            background: rgba(20,10,40,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 2px solid rgba(168,85,247,0.4);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(88,28,135,0.5);
+        }
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-header h2 {
+            color: #e9d5ff;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .score-circle {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#a855f7 var(--score-deg), rgba(88,28,135,0.3) var(--score-deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            position: relative;
+            box-shadow: 0 0 40px rgba(168,85,247,0.3);
+        }
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 150px; height: 150px;
+            background: rgba(20,10,40,0.95);
+            border-radius: 50%;
+        }
+        .score-text {
+            position: relative;
+            z-index: 1;
+            color: #e9d5ff;
+            font-size: 2.5em;
+            font-weight: 800;
+        }
+        .score-label {
+            text-align: center;
+            color: #c4b5fd;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .wrong-answers {
+            margin-top: 30px;
+        }
+        .wrong-answers h3 {
+            color: #e9d5ff;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(168,85,247,0.3);
+        }
+        .wrong-item {
+            background: rgba(220,38,38,0.1);
+            border: 1px solid rgba(220,38,38,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .wrong-item .q-num {
+            color: #fca5a5;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .wrong-item .q-text {
+            color: #ddd6fe;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .wrong-item .correct-ans {
+            color: #86efac;
+            font-weight: 600;
+        }
+        .wrong-item .student-ans {
+            color: #fca5a5;
+            text-decoration: line-through;
+        }
+        .wrong-item .explanation {
+            color: #c4b5fd;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(168,85,247,0.2);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+        .close-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(124,58,237,0.4);
+        }
+        .grade-badge {
+            text-align: center;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+        .grade-excellent { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+        .grade-good { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+        .grade-pass { background: rgba(234,179,8,0.2); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
+        .grade-fail { background: rgba(220,38,38,0.2); color: #fca5a5; border: 1px solid rgba(220,38,38,0.4); }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.5em; }
+            .student-info { grid-template-columns: 1fr; }
+            .tf-options { flex-direction: column; }
+            .question-text { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    <div class="container">
+        <div class="header">
+            <h1>📚 امتحان التربية من أجل التنمية المستدامة</h1>
+            <div class="subtitle">لطلاب كلية التربية - المستوى الأول - (2024-2025)</div>
+            <div class="student-info">
+                <input type="text" id="studentName" placeholder="اسم الطالب">
+                <input type="text" id="studentId" placeholder="الرقم الجامعي">
+            </div>
+        </div>
+        <form id="examForm">
+            <div class="section-title">📝 القسم الأول: اختيار من متعدد (40 سؤال)</div>
+"""
+
+print("Part 1 created successfully")
+print(f"Length: {len(exam_part1)} characters") 
+
+# Create the questions HTML (MCQ 1-20)
+mcq_part1 = """
+            <div class="question-box">
+                <span class="question-number">السؤال 1</span>
+                <div class="question-text">تُعرّف التربية في المعنى اللغوي بأنها:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="a"> عملية نقل المعرفة فقط</label>
+                    <label class="option"><input type="radio" name="q1" value="b"> النمو والعيادة والتنشئة</label>
+                    <label class="option"><input type="radio" name="q1" value="c"> التعليم المدرسي فقط</label>
+                    <label class="option"><input type="radio" name="q1" value="d"> التدريب على المهارات الحرفية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 2</span>
+                <div class="question-text">تعتبر التربية في حقيقتها:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="a"> عملية اجتماعية فقط</label>
+                    <label class="option"><input type="radio" name="q2" value="b"> عملية إنسانية وظاهرة إنسانية</label>
+                    <label class="option"><input type="radio" name="q2" value="c"> عملية سياسية فقط</label>
+                    <label class="option"><input type="radio" name="q2" value="d"> عملية اقتصادية فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 3</span>
+                <div class="question-text">من خصائص التربية أنها:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="a"> عملية مؤقتة وتنتهي بانتهاء الدراسة</label>
+                    <label class="option"><input type="radio" name="q3" value="b"> عملية مستمرة من المهد إلى اللحد</label>
+                    <label class="option"><input type="radio" name="q3" value="c"> عملية تقتصر على المرحلة الابتدائية</label>
+                    <label class="option"><input type="radio" name="q3" value="d"> عملية تخص الرجال فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 4</span>
+                <div class="question-text">تُعد التربية وسيلة لـ:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="a"> نقل التراث الثقافي من جيل إلى جيل</label>
+                    <label class="option"><input type="radio" name="q4" value="b"> تدمير العادات والتقاليد</label>
+                    <label class="option"><input type="radio" name="q4" value="c"> عزل الفرد عن مجتمعه</label>
+                    <label class="option"><input type="radio" name="q4" value="d"> تعطيل النمو الاقتصادي</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 5</span>
+                <div class="question-text">الركيزة الأولى التي تستند عليها عملية التربية هي:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="a"> قوة الفرد واستغناؤه عن الآخرين</label>
+                    <label class="option"><input type="radio" name="q5" value="b"> ضعف الوليد البشري وحاجته الدائمة إلى الآخرين</label>
+                    <label class="option"><input type="radio" name="q5" value="c"> ثراء المجتمع المادي</label>
+                    <label class="option"><input type="radio" name="q5" value="d"> تقدم التكنولوجيا</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 6</span>
+                <div class="question-text">الركيزة الثانية للتربية تتمثل في:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="a"> جمود الوليد البشري وتحجره</label>
+                    <label class="option"><input type="radio" name="q6" value="b"> مرونة وطواعية الوليد البشري وقابليته للتشكيل</label>
+                    <label class="option"><input type="radio" name="q6" value="c"> قابلية الحيوانات للتعلم</label>
+                    <label class="option"><input type="radio" name="q6" value="d"> ثبات طبيعة الإنسان</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 7</span>
+                <div class="question-text">من وظائف التربية: نقل الأنماط السلوكية من المجتمع إلى الأفراد، وهذه الوظيفة تسمى:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="a"> التنشئة الاجتماعية</label>
+                    <label class="option"><input type="radio" name="q7" value="b"> التربية العقلية</label>
+                    <label class="option"><input type="radio" name="q7" value="c"> التربية الجسدية</label>
+                    <label class="option"><input type="radio" name="q7" value="d"> التربية الدينية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 8</span>
+                <div class="question-text">تعمل التربية على نقل التراث الثقافي من جيل إلى جيل، وهذا يعتبر:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="a"> من أهم وظائف التربية</label>
+                    <label class="option"><input type="radio" name="q8" value="b"> من أقل الوظائف أهمية</label>
+                    <label class="option"><input type="radio" name="q8" value="c"> وظيفة ثانوية</label>
+                    <label class="option"><input type="radio" name="q8" value="d"> ليست من وظائف التربية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 9</span>
+                <div class="question-text">تعد التربية وسيلة لتزويد الفرد بمواقف سلوكية تساعده على:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q9" value="a"> الانعزال عن المجتمع</label>
+                    <label class="option"><input type="radio" name="q9" value="b"> التكيف مع بيئته الاجتماعية</label>
+                    <label class="option"><input type="radio" name="q9" value="c"> رفض القيم الاجتماعية</label>
+                    <label class="option"><input type="radio" name="q9" value="d"> تدمير التراث الثقافي</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 10</span>
+                <div class="question-text">تنشأ التربية باعتبارها عملية اجتماعية مع:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="a"> وجود المدرسة فقط</label>
+                    <label class="option"><input type="radio" name="q10" value="b"> وجود الإنسان ووجود مجتمع إنساني</label>
+                    <label class="option"><input type="radio" name="q10" value="c"> وجود الكتب فقط</label>
+                    <label class="option"><input type="radio" name="q10" value="d"> وجود المعلم فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 11</span>
+                <div class="question-text">تشتق أهداف التربية من مصدرين أساسيين هما:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q11" value="a"> المجتمع والفرد</label>
+                    <label class="option"><input type="radio" name="q11" value="b"> المدرسة والجامعة</label>
+                    <label class="option"><input type="radio" name="q11" value="c"> الكتاب والمعلم</label>
+                    <label class="option"><input type="radio" name="q11" value="d"> الدولة والحكومة</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 12</span>
+                <div class="question-text">من الأسس التي تقوم عليها التربية:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q12" value="a"> الأساس الديني فقط</label>
+                    <label class="option"><input type="radio" name="q12" value="b"> الأساس الديني والأساس الاجتماعي والأساس السياسي</label>
+                    <label class="option"><input type="radio" name="q12" value="c"> الأساس الاقتصادي فقط</label>
+                    <label class="option"><input type="radio" name="q12" value="d"> الأساس العلمي فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 13</span>
+                <div class="question-text">تعد المدرسة من:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q13" value="a"> المؤسسات التربوية الرئيسية</label>
+                    <label class="option"><input type="radio" name="q13" value="b"> المؤسسات الترفيهية فقط</label>
+                    <label class="option"><input type="radio" name="q13" value="c"> المؤسسات الاقتصادية</label>
+                    <label class="option"><input type="radio" name="q13" value="d"> المؤسسات السياسية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 14</span>
+                <div class="question-text">يقول بستالوزي إن الأسرة هي:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q14" value="a"> مصدر كل تربية صحيحة</label>
+                    <label class="option"><input type="radio" name="q14" value="b"> مؤسسة تعليمية ثانوية</label>
+                    <label class="option"><input type="radio" name="q14" value="c"> ليست مهمة في التربية</label>
+                    <label class="option"><input type="radio" name="q14" value="d"> مؤسسة اقتصادية فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 15</span>
+                <div class="question-text">من وظائف المدرسة التربوية:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q15" value="a"> نقل التراث من الأجيال السابقة إلى الأجيال الحاضرة</label>
+                    <label class="option"><input type="radio" name="q15" value="b"> تدمير التراث الثقافي</label>
+                    <label class="option"><input type="radio" name="q15" value="c"> عزل الطلاب عن المجتمع</label>
+                    <label class="option"><input type="radio" name="q15" value="d"> تعليم المهارات الحرفية فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 16</span>
+                <div class="question-text">تعتبر التربية عملية:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q16" value="a"> تشكيل الأفراد وإعدادهم وتكييفهم</label>
+                    <label class="option"><input type="radio" name="q16" value="b"> تدمير الشخصية الإنسانية</label>
+                    <label class="option"><input type="radio" name="q16" value="c"> تعليم القراءة والكتابة فقط</label>
+                    <label class="option"><input type="radio" name="q16" value="d"> ترفيه الأفراد</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 17</span>
+                <div class="question-text">اللغة تعد وسيلة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q17" value="a"> اتصال بين الأفراد والجماعات</label>
+                    <label class="option"><input type="radio" name="q17" value="b"> انعزال الفرد عن مجتمعه</label>
+                    <label class="option"><input type="radio" name="q17" value="c"> تعلم المهارات الحركية فقط</label>
+                    <label class="option"><input type="radio" name="q17" value="d"> رفض التراث الثقافي</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 18</span>
+                <div class="question-text">من وظائف التربية: تزويد الفرد بمواقف سلوكية منظمة تساعده على:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q18" value="a"> الاندماج في الجماعة والانتماء إليها</label>
+                    <label class="option"><input type="radio" name="q18" value="b"> الانعزال والانطواء</label>
+                    <label class="option"><input type="radio" name="q18" value="c"> رفض القيم الاجتماعية</label>
+                    <label class="option"><input type="radio" name="q18" value="d"> تدمير التماسك الاجتماعي</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 19</span>
+                <div class="question-text">التربية تهتم بـ:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q19" value="a"> الجانب العقلي فقط</label>
+                    <label class="option"><input type="radio" name="q19" value="b"> كل جوانب نمو الإنسان (الجسمية والعقلية والخلقية والعقدية والاجتماعية)</label>
+                    <label class="option"><input type="radio" name="q19" value="c"> الجانب الرياضي فقط</label>
+                    <label class="option"><input type="radio" name="q19" value="d"> الجانب الاقتصادي فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 20</span>
+                <div class="question-text">التعليم يقصد به:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q20" value="a"> نقل معرفة أو معلومات من فرد متعلم إلى فرد لم يتم تعليمه</label>
+                    <label class="option"><input type="radio" name="q20" value="b"> ترفيه الأفراد فقط</label>
+                    <label class="option"><input type="radio" name="q20" value="c"> تعليم المهارات الحركية فقط</label>
+                    <label class="option"><input type="radio" name="q20" value="d"> نقل الثروة المادية</label>
+                </div>
+            </div>
+"""
+print("MCQ Part 1 created")
+print(f"Length: {len(mcq_part1)}") 
+
+# Create MCQ questions 21-40
+mcq_part2 = """
+            <div class="question-box">
+                <span class="question-number">السؤال 21</span>
+                <div class="question-text">ظهر مفهوم التنمية المستدامة بشكل واضح في:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q21" value="a"> مطلع القرن التاسع عشر</label>
+                    <label class="option"><input type="radio" name="q21" value="b"> مطلع السبعينيات من القرن العشرين</label>
+                    <label class="option"><input type="radio" name="q21" value="c"> منتصف القرن الواحد والعشرين</label>
+                    <label class="option"><input type="radio" name="q21" value="d"> نهاية القرن العشرين</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 22</span>
+                <div class="question-text">نشر نادير وتقريره الشهير "حدود النمو" في عام:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q22" value="a"> 1960</label>
+                    <label class="option"><input type="radio" name="q22" value="b"> 1972</label>
+                    <label class="option"><input type="radio" name="q22" value="c"> 1980</label>
+                    <label class="option"><input type="radio" name="q22" value="d"> 1990</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 23</span>
+                <div class="question-text">عقد مؤتمر ستوكهولم في السويد عام 1972 تحت رعاية:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q23" value="a"> جامعة الدول العربية</label>
+                    <label class="option"><input type="radio" name="q23" value="b"> منظمة الأمم المتحدة</label>
+                    <label class="option"><input type="radio" name="q23" value="c"> الاتحاد الأوروبي</label>
+                    <label class="option"><input type="radio" name="q23" value="d"> منظمة التعاون الإسلامي</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 24</span>
+                <div class="question-text">أصدرت لجنة بريتندلاند تقريرها الشهير "مستقبلنا المشترك" في:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q24" value="a"> 1978</label>
+                    <label class="option"><input type="radio" name="q24" value="b"> 1987</label>
+                    <label class="option"><input type="radio" name="q24" value="c"> 1992</label>
+                    <label class="option"><input type="radio" name="q24" value="d"> 2002</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 25</span>
+                <div class="question-text">تعرف التنمية المستدامة اقتصادياً بأنها:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q25" value="a"> إجراء ضريبة على الطاقة والموارد للدول المتقدمة</label>
+                    <label class="option"><input type="radio" name="q25" value="b"> توظيف الموارد لرفع مستوى المعيشة والحد من الفقر</label>
+                    <label class="option"><input type="radio" name="q25" value="c"> تدمير الموارد الطبيعية</label>
+                    <label class="option"><input type="radio" name="q25" value="d"> زيادة الإنفاق العسكري</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 26</span>
+                <div class="question-text">اجتماعياً، تعني التنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q26" value="a"> السعي لاستقرار النمو السكاني ورفع مستوى الخدمات الصحية والتعليمية</label>
+                    <label class="option"><input type="radio" name="q26" value="b"> تدمير المجتمعات المحلية</label>
+                    <label class="option"><input type="radio" name="q26" value="c"> زيادة الفوارق الاجتماعية</label>
+                    <label class="option"><input type="radio" name="q26" value="d"> تقليل الخدمات العامة</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 27</span>
+                <div class="question-text">على الصعيد البيئي، تعني التنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q27" value="a"> حماية الموارد الطبيعية والاستخدام الأمثل للأراضي الزراعية والموارد المائية</label>
+                    <label class="option"><input type="radio" name="q27" value="b"> تدمير الغابات وزيادة التلوث</label>
+                    <label class="option"><input type="radio" name="q27" value="c"> استنزاف الموارد الطبيعية</label>
+                    <label class="option"><input type="radio" name="q27" value="d"> إهمال البيئة</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 28</span>
+                <div class="question-text">من متغيرات التنمية المستدامة الأساسية:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q28" value="a"> مكانة التكنولوجيا والإنسان والعدالة</label>
+                    <label class="option"><input type="radio" name="q28" value="b"> مكانة العنف والحروب</label>
+                    <label class="option"><input type="radio" name="q28" value="c"> مكانة الترفيه فقط</label>
+                    <label class="option"><input type="radio" name="q28" value="d"> مكانة الاستهلاك المفرط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 29</span>
+                <div class="question-text">تتميز التنمية المستدامة بأنها:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q29" value="a"> قصيرة المدى</label>
+                    <label class="option"><input type="radio" name="q29" value="b"> طويلة المدى</label>
+                    <label class="option"><input type="radio" name="q29" value="c"> مؤقتة</label>
+                    <label class="option"><input type="radio" name="q29" value="d"> عشوائية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 30</span>
+                <div class="question-text">من أهداف التنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q30" value="a"> القضاء على الفقر بجميع أشكاله في كل مكان</label>
+                    <label class="option"><input type="radio" name="q30" value="b"> زيادة الفوارق بين الدول</label>
+                    <label class="option"><input type="radio" name="q30" value="c"> تدمير البيئة</label>
+                    <label class="option"><input type="radio" name="q30" value="d"> تقليل فرص التعليم</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 31</span>
+                <div class="question-text">الهدف الرابع من أهداف التنمية المستدامة يهدف إلى:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q31" value="a"> ضمان التعليم الجيد المنصف والشامل للجميع</label>
+                    <label class="option"><input type="radio" name="q31" value="b"> تقليل فرص التعليم</label>
+                    <label class="option"><input type="radio" name="q31" value="c"> القضاء على المدارس</label>
+                    <label class="option"><input type="radio" name="q31" value="d"> زيادة الأمية</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 32</span>
+                <div class="question-text">من مبادئ التنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q32" value="a"> مبدأ المشاركة مع المجتمع</label>
+                    <label class="option"><input type="radio" name="q32" value="b"> مبدأ الاستبعاد</label>
+                    <label class="option"><input type="radio" name="q32" value="c"> مبدأ التهميش</label>
+                    <label class="option"><input type="radio" name="q32" value="d"> مبدأ التفرقة</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 33</span>
+                <div class="question-text">من الكفاءات الضرورية للتنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q33" value="a"> كفاءة التفكير المنظومي</label>
+                    <label class="option"><input type="radio" name="q33" value="b"> كفاءة التدمير</label>
+                    <label class="option"><input type="radio" name="q33" value="c"> كفاءة الهدر</label>
+                    <label class="option"><input type="radio" name="q33" value="d"> كفاءة العنف</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 34</span>
+                <div class="question-text">تعني كفاءة الاستشراف:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q34" value="a"> القدرة على فهم المستقبل وتقويمه بجميع أشكاله الممكنة</label>
+                    <label class="option"><input type="radio" name="q34" value="b"> القدرة على تدمير المستقبل</label>
+                    <label class="option"><input type="radio" name="q34" value="c"> القدرة على نسيان الماضي</label>
+                    <label class="option"><input type="radio" name="q34" value="d"> القدرة على الهروب من الواقع</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 35</span>
+                <div class="question-text">تتكون أبعاد التنمية المستدامة من:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q35" value="a"> البعد البيئي والاقتصادي والاجتماعي</label>
+                    <label class="option"><input type="radio" name="q35" value="b"> البعد العسكري فقط</label>
+                    <label class="option"><input type="radio" name="q35" value="c"> البعد الترفيهي فقط</label>
+                    <label class="option"><input type="radio" name="q35" value="d"> البعد الديني فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 36</span>
+                <div class="question-text">أطلقت مصر استراتيجية التنمية المستدامة "رؤية مصر 2030" في:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q36" value="a"> 2014</label>
+                    <label class="option"><input type="radio" name="q36" value="b"> 2016</label>
+                    <label class="option"><input type="radio" name="q36" value="c"> 2020</label>
+                    <label class="option"><input type="radio" name="q36" value="d"> 2025</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 37</span>
+                <div class="question-text">من أهداف "رؤية مصر 2030":</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q37" value="a"> تحقيق اقتصاد تنافسي ومتنوع ومتوازن</label>
+                    <label class="option"><input type="radio" name="q37" value="b"> زيادة الفقر والبطالة</label>
+                    <label class="option"><input type="radio" name="q37" value="c"> تدمير البنية التحتية</label>
+                    <label class="option"><input type="radio" name="q37" value="d"> تقليل فرص التعليم</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 38</span>
+                <div class="question-text">يعرف التعليم من أجل التنمية المستدامة بأنه:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q38" value="a"> عملية تستمر مدى الحياة تهدف إلى تسكيد الوعي بالترابط بين الأنظمة</label>
+                    <label class="option"><input type="radio" name="q38" value="b"> تعليم مؤقت ينتهي بالتخرج</label>
+                    <label class="option"><input type="radio" name="q38" value="c"> تعليم يقتصر على المدارس فقط</label>
+                    <label class="option"><input type="radio" name="q38" value="d"> تعليم لا يهتم بالبيئة</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 39</span>
+                <div class="question-text">من أساليب التربية والتعليم للتنمية المستدامة:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q39" value="a"> المحاكاة ونقاش الفصل وتحليل المشكلة وسرد القصة</label>
+                    <label class="option"><input type="radio" name="q39" value="b"> الحفظ والتلقين فقط</label>
+                    <label class="option"><input type="radio" name="q39" value="c"> العقاب البدني</label>
+                    <label class="option"><input type="radio" name="q39" value="d"> التلقين والتكرار فقط</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 40</span>
+                <div class="question-text">يرمي التعليم من أجل التنمية المستدامة إلى:</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q40" value="a"> تنمية الكفاءات التي تمكن الأفراد من التعامل مع الواقع الاجتماعي والثقافي والاقتصادي والبيئي</label>
+                    <label class="option"><input type="radio" name="q40" value="b"> تعليم المهارات الحرفية فقط</label>
+                    <label class="option"><input type="radio" name="q40" value="c"> تدمير الوعي البيئي</label>
+                    <label class="option"><input type="radio" name="q40" value="d"> زيادة الفوارق الاجتماعية</label>
+                </div>
+            </div>
+"""
+print("MCQ Part 2 created")
+print(f"Length: {len(mcq_part2)}") 
+
+# Create True/False questions 41-60
+tf_part1 = """
+            <div class="section-title">✅ القسم الثاني: صح أو خطأ (40 سؤال)</div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 41</span>
+                <div class="question-text">التربية في المعنى اللغوي تعني النمو والعيادة والتنشئة.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q41" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q41" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 42</span>
+                <div class="question-text">التربية عملية تخص الرجال فقط دون النساء.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q42" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q42" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 43</span>
+                <div class="question-text">تنشأ التربية باعتبارها عملية اجتماعية مع وجود الإنسان ووجود مجتمع إنساني.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q43" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q43" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 44</span>
+                <div class="question-text">التربية تهتم بالجانب العقلي فقط دون غيره من جوانب نمو الإنسان.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q44" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q44" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 45</span>
+                <div class="question-text">التربية عملية مستمرة من المهد إلى اللحد.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q45" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q45" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 46</span>
+                <div class="question-text">اللغة تعد وسيلة اتصال بين الأفراد والجماعات.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q46" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q46" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 47</span>
+                <div class="question-text">تعمل التربية على تدمير التراث الثقافي.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q47" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q47" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 48</span>
+                <div class="question-text">الإنسان هو الكائن الوحيد الذي يستطيع اكتساب تربية وتدريب ومهارة ومعلومات.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q48" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q48" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 49</span>
+                <div class="question-text">التربية تعني التوجيه الشامل والكامل للحياة كلها.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q49" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q49" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 50</span>
+                <div class="question-text">الأسرة هي البيئة التربوية الأولى للطفل.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q50" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q50" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 51</span>
+                <div class="question-text">المدرسة هي المؤسسة العامة التي أنشأها المجتمع لتتولى تربية النشء.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q51" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q51" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 52</span>
+                <div class="question-text">أماكن العبادة لا تلعب دوراً تربوياً في المجتمع.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q52" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q52" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 53</span>
+                <div class="question-text">وسائل الإعلام تنتشر الثقافة الجماهيرية وتعنى بالنواحي التربوية.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q53" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q53" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 54</span>
+                <div class="question-text">أماكن العمل لا تؤثر في الوعي التربوي للأفراد.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q54" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q54" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 55</span>
+                <div class="question-text">التربية عملية تكيف الإنسان وانسجامه مع بيئته.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q55" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q55" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 56</span>
+                <div class="question-text">التربية تعمل على نقل التراث الثقافي من جيل الكبار إلى جيل الصغار.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q56" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q56" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 57</span>
+                <div class="question-text">التربية عملية وراثية يولد بها الإنسان.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q57" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q57" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 58</span>
+                <div class="question-text">التربية تعمل على إيجاد التماسك الاجتماعي من خلال الدعوة إلى التكافل الاجتماعي.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q58" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q58" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 59</span>
+                <div class="question-text">التربية تعتبر عملية استثمار بشري له مردود وعائد ضاعف.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q59" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q59" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 60</span>
+                <div class="question-text">التربية تعمل على مكافحة البطالة وإهدار الموارد.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q60" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q60" value="false"> خطأ</label>
+                </div>
+            </div>
+"""
+print("TF Part 1 created")
+print(f"Length: {len(tf_part1)}") 
+
+# Create True/False questions 61-80
+tf_part2 = """
+            <div class="question-box">
+                <span class="question-number">السؤال 61</span>
+                <div class="question-text">التنمية المستدامة ظهرت فجأة دون مقدمات تاريخية.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q61" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q61" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 62</span>
+                <div class="question-text">مؤتمر ستوكهولم عام 1972 كان بمثابة نقطة البداية نحو توجيه الاهتمام العالمي بالبيئة.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q62" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q62" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 63</span>
+                <div class="question-text">التنمية المستدامة تعني التنمية التي تلبي احتياجات الجيل الحالي دون الإضرار بقدرة الأجيال القادمة.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q63" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q63" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 64</span>
+                <div class="question-text">التنمية المستدامة تقتصر على الجانب الاقتصادي فقط.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q64" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q64" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 65</span>
+                <div class="question-text">من مبادئ التنمية المستدامة: مبدأ المسؤولية المشتركة بين القائمين على عملية التنمية.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q65" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q65" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 66</span>
+                <div class="question-text">التنمية المستدامة قصيرة المدى ولا تهتم بالمستقبل.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q66" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q66" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 67</span>
+                <div class="question-text">الهدف الأول من أهداف التنمية المستدامة هو القضاء على الفقر بجميع أشكاله في كل مكان.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q67" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q67" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 68</span>
+                <div class="question-text">الهدف الرابع من أهداف التنمية المستدامة يهدف إلى ضمان التعليم الجيد المنصف والشامل للجميع.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q68" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q68" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 69</span>
+                <div class="question-text">التعليم من أجل التنمية المستدامة يقتصر على المرحلة الابتدائية فقط.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q69" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q69" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 70</span>
+                <div class="question-text">التعليم من أجل التنمية المستدامة عملية تستمر مدى الحياة.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q70" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q70" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 71</span>
+                <div class="question-text">من أساليب التعليم للتنمية المستدامة: المحاكاة ونقاش الفصل وتحليل المشكلة.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q71" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q71" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 72</span>
+                <div class="question-text">التعليم من أجل التنمية المستدامة يهدف إلى تدمير الوعي البيئي.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q72" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q72" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 73</span>
+                <div class="question-text">التعليم يعد أداة أساسية لتمكين الناس من تحقيق إمكاناتهم.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q73" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q73" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 74</span>
+                <div class="question-text">رؤية مصر 2030 تهدف إلى تحقيق اقتصاد تنافسي ومتنوع ومتوازن.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q74" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q74" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 75</span>
+                <div class="question-text">التهديدات البيئية تشمل النمو السكاني والاحتباس الحراري وعوامل التحضر.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q75" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q75" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 76</span>
+                <div class="question-text">التحضر يسبب زيادة النمو الأخضر وتحسين البيئة فقط.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q76" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q76" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 77</span>
+                <div class="question-text">استخدام الطاقة الأحفورية يسبب الاحتباس الحراري.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q77" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q77" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 78</span>
+                <div class="question-text">التعليم يسهم في تحسين الصحة العامة وتقليل الأمراض.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q78" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q78" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 79</span>
+                <div class="question-text">التعليم من أجل التنمية المستدامة يتطلب دمج قضايا الاستدامة في جميع المواد الدراسية.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q79" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q79" value="false"> خطأ</label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">السؤال 80</span>
+                <div class="question-text">التنمية المستدامة تسعى إلى تحسين نوعية حياة الناس وحماية البيئة وتحقيق العدالة الاقتصادية.</div>
+                <div class="tf-options">
+                    <label class="tf-option"><input type="radio" name="q80" value="true"> صح</label>
+                    <label class="tf-option"><input type="radio" name="q80" value="false"> خطأ</label>
+                </div>
+            </div>
+"""
+print("TF Part 2 created")
+print(f"Length: {len(tf_part2)}") 
+
+# Create the JavaScript and closing HTML
+js_part = """
+            <button type="button" class="submit-btn" onclick="submitExam()">📊 تسليم الامتحان وعرض النتيجة</button>
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="result-card">
+            <div class="result-header">
+                <h2>🎓 نتيجة الامتحان</h2>
+                <div id="studentResultName" style="color: #c4b5fd; margin-top: 10px;"></div>
+            </div>
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-text" id="scoreText">0/80</div>
+            </div>
+            <div class="score-label" id="scoreLabel">الدرجة الكلية</div>
+            <div class="grade-badge" id="gradeBadge"></div>
+            <div class="wrong-answers" id="wrongAnswers">
+                <h3>❌ الأسئلة الخاطئة مع التصحيح</h3>
+                <div id="wrongList"></div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Answer key
+        const answers = {
+            // MCQ Answers (1-40)
+            q1: 'b', q2: 'b', q3: 'b', q4: 'a', q5: 'b',
+            q6: 'b', q7: 'a', q8: 'a', q9: 'b', q10: 'b',
+            q11: 'a', q12: 'b', q13: 'a', q14: 'a', q15: 'a',
+            q16: 'a', q17: 'a', q18: 'a', q19: 'b', q20: 'a',
+            q21: 'b', q22: 'b', q23: 'b', q24: 'b', q25: 'b',
+            q26: 'a', q27: 'a', q28: 'a', q29: 'b', q30: 'a',
+            q31: 'a', q32: 'a', q33: 'a', q34: 'a', q35: 'a',
+            q36: 'b', q37: 'a', q38: 'a', q39: 'a', q40: 'a',
+            // True/False Answers (41-80)
+            q41: 'true', q42: 'false', q43: 'true', q44: 'false', q45: 'true',
+            q46: 'true', q47: 'false', q48: 'true', q49: 'true', q50: 'true',
+            q51: 'true', q52: 'false', q53: 'true', q54: 'false', q55: 'true',
+            q56: 'true', q57: 'false', q58: 'true', q59: 'true', q60: 'true',
+            q61: 'false', q62: 'true', q63: 'true', q64: 'false', q65: 'true',
+            q66: 'false', q67: 'true', q68: 'true', q69: 'false', q70: 'true',
+            q71: 'true', q72: 'false', q73: 'true', q74: 'true', q75: 'true',
+            q76: 'false', q77: 'true', q78: 'true', q79: 'true', q80: 'true'
+        };
+
+        // Explanations for wrong answers
+        const explanations = {
+            q1: "التربية في المعنى اللغوي تعني النمو والعيادة والتنشئة، وليس نقل المعرفة فقط.",
+            q2: "التربية هي عملية إنسانية وظاهرة إنسانية موضوعها الإنسان، وليست اجتماعية فقط.",
+            q3: "التربية عملية مستمرة من المهد إلى اللحد، وليست مؤقتة.",
+            q4: "التربية وسيلة لنقل التراث الثقافي من جيل إلى جيل.",
+            q5: "الركيزة الأولى هي ضعف الوليد البشري وحاجته الدائمة إلى الآخرين.",
+            q6: "الركيزة الثانية هي مرونة وطواعية الوليد البشري وقابليته للتشكيل.",
+            q7: "نقل الأنماط السلوكية يسمى التنشئة الاجتماعية.",
+            q8: "نقل التراث الثقافي من أهم وظائف التربية.",
+            q9: "التربية تساعد الفرد على التكيف مع بيئته الاجتماعية.",
+            q10: "التربية تنشأ مع وجود الإنسان ووجود مجتمع إنساني.",
+            q11: "أهداف التربية تشتق من مصدرين: المجتمع والفرد.",
+            q12: "التربية تقوم على أسس متعددة: الديني والاجتماعي والسياسي.",
+            q13: "المدرسة من المؤسسات التربوية الرئيسية.",
+            q14: "بستالوزي يرى أن الأسرة مصدر كل تربية صحيحة.",
+            q15: "من وظائف المدرسة نقل التراث من الأجيال السابقة إلى الحاضرة.",
+            q16: "التربية عملية تشكيل الأفراد وإعدادهم وتكييفهم.",
+            q17: "اللغة وسيلة اتصال بين الأفراد والجماعات.",
+            q18: "التربية تساعد على الاندماج في الجماعة والانتماء إليها.",
+            q19: "التربية تهتم بكل جوانب نمو الإنسان وليس العقلي فقط.",
+            q20: "التعليم هو نقل معرفة من فرد متعلم إلى فرد لم يتم تعليمه.",
+            q21: "ظهر مفهوم التنمية المستدامة في مطلع السبعينيات من القرن العشرين.",
+            q22: "نشر نادير تقرير 'حدود النمو' في عام 1972.",
+            q23: "مؤتمر ستوكهولم عقد تحت رعاية منظمة الأمم المتحدة.",
+            q24: "تقرير 'مستقبلنا المشترك' صدر عام 1987.",
+            q25: "اقتصادياً، التنمية المستدامة تعني توظيف الموارد لرفع مستوى المعيشة.",
+            q26: "اجتماعياً، تعني استقرار النمو السكاني ورفع مستوى الخدمات.",
+            q27: "بيئياً، تعني حماية الموارد الطبيعية والاستخدام الأمثل.",
+            q28: "من متغيراتها: مكانة التكنولوجيا والإنسان والعدالة.",
+            q29: "التنمية المستدامة طويلة المدى.",
+            q30: "الهدف الأول: القضاء على الفقر بجميع أشكاله.",
+            q31: "الهدف الرابع: ضمان التعليم الجيد المنصف والشامل.",
+            q32: "من مبادئها: مبدأ المشاركة مع المجتمع.",
+            q33: "من الكفاءات: كفاءة التفكير المنظومي.",
+            q34: "كفاءة الاستشراف: القدرة على فهم المستقبل وتقويمه.",
+            q35: "أبعاد التنمية: البيئي والاقتصادي والاجتماعي.",
+            q36: "رؤية مصر 2030 أطلقت في عام 2016.",
+            q37: "من أهدافها: تحقيق اقتصاد تنافسي ومتنوع.",
+            q38: "التعليم للتنمية المستدامة عملية تستمر مدى الحياة.",
+            q39: "من أساليبه: المحاكاة ونقاش الفصل وتحليل المشكلة.",
+            q40: "يهدف إلى تنمية الكفاءات للتعامل مع الواقع الاجتماعي والثقافي والاقتصادي والبيئي.",
+            q41: "صح: التربية في المعنى اللغوي تعني النمو والعيادة والتنشئة.",
+            q42: "خطأ: التربية تشمل جميع الناس وليس الرجال فقط.",
+            q43: "صح: تنشأ مع وجود الإنسان ومجتمع إنساني.",
+            q44: "خطأ: تهتم بكل جوانب نمو الإنسان وليس العقلي فقط.",
+            q45: "صح: مستمرة من المهد إلى اللحد.",
+            q46: "صح: اللغة وسيلة اتصال بين الأفراد والجماعات.",
+            q47: "خطأ: تنقل التراث الثقافي لا تدمره.",
+            q48: "صح: الإنسان الكائن الوحيد القادر على اكتساب التربية.",
+            q49: "صح: التوجيه الشامل للحياة كلها.",
+            q50: "صح: الأسرة البيئة التربوية الأولى.",
+            q51: "صح: المدرسة مؤسسة عامة لتربية النشء.",
+            q52: "خطأ: أماكن العبادة تلعب دوراً تربوياً مهماً.",
+            q53: "صح: الإعلام ينشر الثقافة ويعني بالتربية.",
+            q54: "خطأ: أماكن العمل تؤثر في الوعي التربوي.",
+            q55: "صح: تكيف الإنسان مع بيئته.",
+            q56: "صح: نقل التراث من الكبار إلى الصغار.",
+            q57: "خطأ: التربية مكتسبة وليست وراثية.",
+            q58: "صح: إيجاد التماسك الاجتماعي.",
+            q59: "صح: استثمار بشري له عائد ضاعف.",
+            q60: "صح: مكافحة البطالة وإهدار الموارد.",
+            q61: "خطأ: ظهرت بعد مقدمات تاريخية طويلة.",
+            q62: "صح: مؤتمر ستوكهولم نقطة البداية للاهتمام بالبيئة.",
+            q63: "صح: تلبي احتياجات الحالي دون إضرار القادم.",
+            q64: "خطأ: تشمل البيئية والاجتماعية والاقتصادية.",
+            q65: "صح: مبدأ المسؤولية المشتركة.",
+            q66: "خطأ: طويلة المدى وتهتم بالمستقبل.",
+            q67: "صح: الهدف الأول القضاء على الفقر.",
+            q68: "صح: الهدف الرابع التعليم الجيد المنصف.",
+            q69: "خطأ: يشمل جميع المراحل التعليمية.",
+            q70: "صح: عملية تستمر مدى الحياة.",
+            q71: "صح: المحاكاة ونقاش الفصل وتحليل المشكلة.",
+            q72: "خطأ: يهدف إلى تعزيز الوعي البيئي.",
+            q73: "صح: أداة لتمكين الناس.",
+            q74: "صح: اقتصاد تنافسي ومتنوع.",
+            q75: "صح: تشمل النمو السكاني والاحتباس الحراري.",
+            q76: "خطأ: يسبب مشاكل بيئية عديدة.",
+            q77: "صح: يسبب الاحتباس الحراري.",
+            q78: "صح: يحسن الصحة ويقلل الأمراض.",
+            q79: "صح: يتطلب الدمج في جميع المواد.",
+            q80: "صح: تحسين الحياة وحماية البيئة والعدالة."
+        };
+
+        function submitExam() {
+            const studentName = document.getElementById('studentName').value || 'طالب';
+            let correct = 0;
+            let wrong = [];
+            
+            for (let i = 1; i <= 80; i++) {
+                const qName = 'q' + i;
+                const selected = document.querySelector('input[name="' + qName + '"]:checked');
+                
+                if (!selected) {
+                    wrong.push({
+                        num: i,
+                        text: document.querySelector('input[name="' + qName + '"]').closest('.question-box').querySelector('.question-text').textContent,
+                        correct: answers[qName] === 'true' ? 'صح' : (answers[qName] === 'false' ? 'خطأ' : answers[qName]),
+                        student: 'لم يتم الإجابة',
+                        explanation: explanations[qName]
+                    });
+                    continue;
+                }
+                
+                const studentAnswer = selected.value;
+                const correctAnswer = answers[qName];
+                
+                if (studentAnswer === correctAnswer) {
+                    correct++;
+                } else {
+                    let correctText = correctAnswer;
+                    let studentText = studentAnswer;
+                    
+                    if (i > 40) {
+                        correctText = correctAnswer === 'true' ? 'صح' : 'خطأ';
+                        studentText = studentAnswer === 'true' ? 'صح' : 'خطأ';
+                    } else {
+                        const labels = {a: 'أ', b: 'ب', c: 'ج', d: 'د'};
+                        correctText = labels[correctAnswer];
+                        studentText = labels[studentAnswer];
+                    }
+                    
+                    wrong.push({
+                        num: i,
+                        text: selected.closest('.question-box').querySelector('.question-text').textContent,
+                        correct: correctText,
+                        student: studentText,
+                        explanation: explanations[qName]
+                    });
+                }
+            }
+            
+            // Display results
+            const percentage = (correct / 80) * 100;
+            document.getElementById('studentResultName').textContent = 'الطالب: ' + studentName;
+            document.getElementById('scoreText').textContent = correct + '/80';
+            document.getElementById('scoreCircle').style.setProperty('--score-deg', percentage * 3.6 + 'deg');
+            
+            let gradeClass, gradeText;
+            if (percentage >= 85) {
+                gradeClass = 'grade-excellent';
+                gradeText = 'ممتاز 🌟';
+            } else if (percentage >= 75) {
+                gradeClass = 'grade-good';
+                gradeText = 'جيد جداً 👏';
+            } else if (percentage >= 60) {
+                gradeClass = 'grade-pass';
+                gradeText = 'مقبول ✅';
+            } else {
+                gradeClass = 'grade-fail';
+                gradeText = 'راسب ❌';
+            }
+            
+            const badge = document.getElementById('gradeBadge');
+            badge.className = 'grade-badge ' + gradeClass;
+            badge.textContent = gradeText + ' - ' + percentage.toFixed(1) + '%';
+            
+            const wrongList = document.getElementById('wrongList');
+            if (wrong.length === 0) {
+                wrongList.innerHTML = '<div style="text-align: center; color: #86efac; padding: 20px;">🎉 مبروك! لم يكن هناك أي إجابات خاطئة!</div>';
+            } else {
+                wrongList.innerHTML = wrong.map(w => `
+                    <div class="wrong-item">
+                        <div class="q-num">السؤال ${w.num}:</div>
+                        <div class="q-text">${w.text}</div>
+                        <div>إجابتك: <span class="student-ans">${w.student}</span></div>
+                        <div>الإجابة الصحيحة: <span class="correct-ans">${w.correct}</span></div>
+                        <div class="explanation">💡 ${w.explanation}</div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('resultModal').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+"""
+print("JS Part created")
+print(f"Length: {len(js_part)}") 
+
+# Now combine all parts and save to file
+full_html = exam_part1 + mcq_part1 + mcq_part2 + tf_part1 + tf_part2 + js_part
+
+# Save to file
+output_path = '/mnt/agents/output/exam_education_sustainable_development.html'
+with open(output_path, 'w', encoding='utf-8') as f:
+    f.write(full_html)
+
+print(f"File saved successfully!")
+print(f"Total length: {len(full_html)} characters")
+print(f"Location: {output_path}")  
+
+# Let me verify the file was saved correctly by reading it back
+with open('/mnt/agents/output/exam_education_sustainable_development.html', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+# Count questions
+import re
+mcq_count = len(re.findall(r'name="q(\d+)"', content))
+tf_count = len(re.findall(r'name="q(\d+)" value="true"', content))
+
+print(f"File verified: {len(content)} characters")
+print(f"Total form inputs found: {mcq_count}")
+print(f"True/False options found: {tf_count}")
+print(f"File starts correctly: {content[:50]}")
+print(f"File ends correctly: {content[-50:]}")
